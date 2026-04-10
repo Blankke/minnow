@@ -11,8 +11,19 @@ using namespace std;
 namespace {
 void get_URL( const string& host, const string& path )
 {
-  debug( "Function called: get_URL( \"{}\", \"{}\" )", host, path );
-  debug( "get_URL() function not yet implemented" );
+  // debug( "Function called: get_URL( \"{}\", \"{}\" )", host, path );
+  // debug( "get_URL() function not yet implemented" );
+  Address addr( host, "http" );
+  TCPSocket socket;
+  socket.connect( addr );
+  socket.write( "GET " + path + " HTTP/1.0\r\nHost: " + host + "\r\nConnection: close\r\n\r\n" );
+  string response;
+  while ( not socket.eof() ) {
+    string buffer;
+    socket.read( buffer );
+    response += buffer;
+  }
+  cout << response;
 }
 } // namespace
 
